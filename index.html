@@ -1,0 +1,1287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Job Linq Africa — Manpower Services</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%23E8874A'/%3E%3Ccircle cx='32' cy='32' r='20' fill='%23F3A96D' opacity='.45'/%3E%3Ctext x='32' y='27' font-family='Georgia,serif' font-size='14' font-weight='900' fill='white' text-anchor='middle'%3EJOB%3C/text%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-size='7.5' font-weight='700' fill='white' text-anchor='middle'%3ELINQ AFRICA%3C/text%3E%3Cpath d='M13 34 Q32 22 51 34' stroke='white' stroke-width='2.2' fill='none' opacity='.75'/%3E%3Cpath d='M13 36 Q32 48 51 36' stroke='white' stroke-width='2.2' fill='none' opacity='.75'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+/* ── RESET ──────────────────────────────────────────────── */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --or:#E8874A; --orl:#F3A96D; --orp:#FDF0E6; --ord:#C96830;
+  --cr:#FAF8F5; --wh:#FFFFFF;
+  --g1:#F5F4F2; --g2:#E8E6E2; --g4:#B0ABA4; --g6:#7A756D; --g8:#3D3A35; --bk:#1A1815;
+  --ffd:'Syne','Plus Jakarta Sans',sans-serif;
+  --ffb:'Plus Jakarta Sans',system-ui,sans-serif;
+  --ffa:'Cormorant Garamond',Georgia,serif;
+  --nh:70px; --r:10px;
+  --sh:0 4px 28px rgba(0,0,0,.08);
+  --shl:0 12px 48px rgba(0,0,0,.14);
+  --t:.3s cubic-bezier(.4,0,.2,1);
+  --max:960px;
+}
+html{scroll-behavior:smooth}
+body{font-family:var(--ffb);background:var(--cr);color:var(--g8);font-size:16px;line-height:1.65;overflow-x:hidden}
+img{display:block;max-width:100%;height:100%;object-fit:cover}
+a{text-decoration:none;color:inherit}
+button{font-family:var(--ffb);cursor:pointer}
+
+/* PAGE TOGGLE */
+.page{display:none;animation:fup .5s ease both}
+.page.active{display:block}
+@keyframes fup{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+
+/* ── NAV ──────────────────────────────────────────────── */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:300;
+  height:var(--nh);
+  background:rgba(26,24,21,.92);
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  border-bottom:1px solid rgba(255,255,255,.08);
+  display:flex;align-items:center;padding:0 5vw;gap:1.5rem;
+}
+.nav-logo{display:flex;align-items:center;gap:.65rem;flex-shrink:0;cursor:pointer}
+.nav-mark{width:34px;height:34px;border-radius:50%;background:var(--or);
+  display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.nav-wm{font-family:var(--ffd);font-weight:700;font-size:.98rem;color:#fff;line-height:1.1}
+.nav-wm span{color:var(--orl)}
+.nav-wm small{display:block;font-family:var(--ffb);font-size:.55rem;font-weight:500;
+  letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.4)}
+.nav-links{display:flex;gap:1.6rem;list-style:none;margin-left:auto;align-items:center}
+.nav-links a{font-size:.84rem;font-weight:500;color:rgba(255,255,255,.6);
+  transition:color var(--t);position:relative;padding-bottom:3px;letter-spacing:.02em}
+.nav-links a::after{content:'';position:absolute;bottom:-1px;left:0;right:0;height:2px;
+  background:var(--or);transform:scaleX(0);transform-origin:left;transition:transform var(--t)}
+.nav-links a:hover,.nav-links a.active{color:#fff}
+.nav-links a:hover::after,.nav-links a.active::after{transform:scaleX(1)}
+.nav-cta{
+  background:transparent!important;
+  font-weight:600!important;font-size:.84rem!important;
+}
+.nav-cta:hover{background:transparent!important}
+
+/* Burger */
+.burger{display:none;margin-left:auto;background:none;border:none;
+  flex-direction:column;gap:5px;padding:4px;cursor:pointer}
+.burger span{display:block;width:22px;height:2px;background:#fff;border-radius:2px;transition:all var(--t)}
+.burger.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.burger.open span:nth-child(2){opacity:0}
+.burger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.mob-nav{display:none;position:fixed;top:var(--nh);left:0;right:0;z-index:299;
+  background:rgba(26,24,21,.97);padding:1.2rem 5vw 1.6rem;
+  flex-direction:column;gap:.1rem;border-bottom:1px solid rgba(255,255,255,.08)}
+.mob-nav.open{display:flex}
+.mob-nav a{font-size:1rem;font-weight:500;color:rgba(255,255,255,.7);
+  padding:.65rem 0;border-bottom:1px solid rgba(255,255,255,.07);
+  transition:color var(--t);cursor:pointer}
+.mob-nav a:last-child{border:none}
+.mob-nav a:hover{color:var(--or)}
+.mob-cta{margin-top:.4rem;background:var(--or)!important;color:#fff!important;
+  text-align:center;border-radius:100px;padding:.65rem!important;font-weight:600!important}
+
+/* ── DIRECTIVE SHAPES ─────────────────────────────────── */
+.dir-header{
+  position:relative;background:var(--bk);overflow:hidden;
+  text-align:center;padding:calc(var(--nh) + 90px) 5vw 0;
+  min-height:92vh;display:flex;flex-direction:column;justify-content:flex-end;
+}
+.dir-header-bg{
+  position:absolute;inset:0;z-index:0;
+  background:url('https://images.unsplash.com/photo-1531482615713-2afd69097998?w=1800&q=85') center 35%/cover no-repeat;
+}
+.dir-header-bg::after{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(to bottom,rgba(26,24,21,.52) 0%,rgba(26,24,21,.28) 35%,rgba(26,24,21,.7) 72%,rgba(26,24,21,.92) 100%);
+}
+.dir-header-grain{position:absolute;inset:0;z-index:1;opacity:.035;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size:180px;}
+.dir-header-accent{position:absolute;top:var(--nh);left:0;width:4px;height:120px;
+  background:linear-gradient(to bottom,var(--or),transparent);z-index:3;}
+.dir-header::after{content:'';position:absolute;bottom:-1px;left:0;right:0;height:80px;
+  background:var(--cr);clip-path:polygon(0 100%,100% 0,100% 100%);z-index:4;}
+.dir-header-inner{position:relative;z-index:3;max-width:var(--max);margin:0 auto;padding-bottom:110px;}
+.hero-pill{
+  display:inline-flex;align-items:center;gap:.5rem;
+  background:rgba(232,135,74,.16);border:1px solid rgba(232,135,74,.38);border-radius:100px;
+  padding:.36rem 1.05rem;font-size:.7rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--orl);margin-bottom:1.5rem;backdrop-filter:blur(8px);
+  animation:fsIn .8s .1s ease both;
+}
+.hero-pill-dot{width:6px;height:6px;border-radius:50%;background:var(--or);animation:pulse 2s infinite;}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.45;transform:scale(.65)}}
+@keyframes fsIn{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:translateY(0)}}
+.dir-logo-mark{
+  width:80px;height:80px;border-radius:50%;
+  background:linear-gradient(135deg,var(--or),var(--orl));
+  margin:0 auto 1.85rem;display:flex;align-items:center;justify-content:center;
+  box-shadow:0 0 0 10px rgba(232,135,74,.14),0 0 0 22px rgba(232,135,74,.05);
+  animation:fsIn .7s ease both;
+}
+.dir-logo-mark svg{width:46px;height:46px}
+.dir-header h1{
+  font-family:'Syne',sans-serif;font-size:clamp(2.6rem,6.5vw,5rem);
+  font-weight:800;color:#fff;line-height:1.04;margin-bottom:1.2rem;
+  letter-spacing:-.02em;
+  animation:fsIn .8s .2s ease both;text-shadow:0 2px 24px rgba(0,0,0,.28);
+}
+.dir-header h1 em{font-style:normal;color:var(--orl);font-weight:700;}
+.dir-header p{
+  font-size:clamp(.95rem,1.6vw,1.08rem);color:rgba(255,255,255,.74);
+  line-height:1.86;max-width:510px;margin:0 auto 2.3rem;animation:fsIn .8s .35s ease both;
+}
+.dir-actions{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;animation:fsIn .8s .5s ease both;}
+.scroll-hint{
+  position:absolute;bottom:92px;left:50%;transform:translateX(-50%);
+  z-index:3;display:flex;flex-direction:column;align-items:center;gap:.35rem;
+  opacity:.45;animation:bobble 2s 1.8s ease-in-out infinite;
+}
+@keyframes bobble{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(7px)}}
+.scroll-hint span{font-size:.6rem;letter-spacing:.14em;text-transform:uppercase;color:#fff}
+.scroll-arrow{width:16px;height:16px;border-right:2px solid #fff;border-bottom:2px solid #fff;transform:rotate(45deg);margin-top:-4px}
+.trust-strip{
+  background:rgba(26,24,21,.97);display:flex;align-items:center;justify-content:center;
+  gap:2.5rem;flex-wrap:wrap;padding:.9rem 5vw;
+  border-bottom:1px solid rgba(255,255,255,.07);position:relative;z-index:5;
+}
+.trust-item{display:flex;align-items:center;gap:.55rem;font-size:.7rem;font-weight:600;
+  letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.5);}
+.trust-dash{width:16px;height:2px;background:var(--or);border-radius:1px;flex-shrink:0;}
+
+/* Stat bar (attached below header, above clip) */
+.stat-bar{
+  background:#fff;
+  border-bottom:1px solid var(--g2);
+  display:flex;flex-wrap:wrap;
+  position:relative;z-index:5;
+  box-shadow:var(--sh);
+}
+.stat-bar-item{
+  flex:1;min-width:130px;padding:1.4rem 1.5rem;
+  border-right:1px solid var(--g2);text-align:center;
+}
+.stat-bar-item:last-child{border-right:none}
+.stat-num{font-family:var(--ffd);font-size:2rem;font-weight:700;color:var(--or);line-height:1}
+.stat-lbl{font-size:.72rem;color:var(--g4);font-weight:500;letter-spacing:.07em;text-transform:uppercase;margin-top:.22rem}
+
+/* ── SECTION WRAPPER (Directive "medium container") ───── */
+.medium{max-width:var(--max);margin:0 auto;padding:0 2rem}
+.sec-pad{padding:80px 5vw}
+.sec-pad-sm{padding:56px 5vw}
+
+/* Section header (centered, Directive style) */
+.sec-header{text-align:center;margin-bottom:3.5rem}
+.sec-header .eyebrow{
+  font-size:.7rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase;
+  color:var(--or);margin-bottom:.6rem;
+}
+.sec-header h2{
+  font-family:var(--ffd);font-size:clamp(1.8rem,3.5vw,2.8rem);
+  font-weight:700;line-height:1.12;color:var(--bk);margin-bottom:.9rem;
+}
+.sec-header p{font-size:1rem;color:var(--g6);line-height:1.8;max-width:560px;margin:0 auto}
+.sec-divider{width:44px;height:3px;background:var(--or);border-radius:2px;margin:.9rem auto 0}
+
+/* Angular divider between sections */
+.ang-top{
+  height:60px;background:inherit;
+  clip-path:polygon(0 0,100% 100%,100% 0);
+  margin-bottom:-1px;
+}
+.ang-bot{
+  height:60px;background:inherit;
+  clip-path:polygon(0 100%,100% 0,0 0);
+  margin-top:-1px;
+}
+
+/* ── FEATURE ROWS (Directive left/right alternating) ──── */
+.box-alt{max-width:var(--max);margin:0 auto;padding:0 2rem}
+.feature{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:0;align-items:stretch;
+  border-radius:var(--r);overflow:hidden;
+  box-shadow:var(--sh);margin-bottom:2.25rem;
+  background:#fff;
+}
+.feature.right .feat-img{order:2}
+.feature.right .feat-body{order:1}
+.feat-img{
+  min-height:320px;
+  background-size:cover;background-position:center;
+  position:relative;
+  overflow:hidden;
+}
+/* Orange diagonal overlay on feature images */
+.feat-img::after{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(135deg,rgba(232,135,74,.35) 0%,transparent 60%);
+}
+.feat-body{
+  padding:2.75rem 2.5rem;
+  display:flex;flex-direction:column;justify-content:center;
+}
+.feat-num{
+  font-family:var(--ffd);font-size:4rem;font-weight:900;
+  color:var(--orp);line-height:1;margin-bottom:.3rem;
+}
+.feat-title{
+  font-family:var(--ffd);font-size:1.55rem;font-weight:700;
+  color:var(--bk);margin-bottom:.9rem;line-height:1.2;
+}
+.feat-text{font-size:.92rem;color:var(--g6);line-height:1.82}
+.feat-tags{display:flex;gap:.4rem;flex-wrap:wrap;margin-top:1rem}
+.tag{display:inline-block;padding:.24rem .72rem;background:var(--orp);color:var(--or);
+  border-radius:100px;font-size:.72rem;font-weight:600;letter-spacing:.05em}
+
+/* ── CARDS GRID ───────────────────────────────────────── */
+.cards-grid{
+  display:grid;gap:1.25rem;
+  max-width:var(--max);margin:0 auto;padding:0 2rem;
+}
+.cards-3{grid-template-columns:repeat(3,1fr)}
+.cards-2{grid-template-columns:repeat(2,1fr)}
+.cards-4{grid-template-columns:repeat(4,1fr)}
+
+.card{
+  background:#fff;border-radius:var(--r);
+  box-shadow:var(--sh);overflow:hidden;
+  transition:transform var(--t),box-shadow var(--t);
+}
+.card:hover{transform:translateY(-5px);box-shadow:var(--shl)}
+
+/* Value card */
+.val-card{
+  background:#fff;border-radius:var(--r);
+  padding:1.6rem 1.75rem;box-shadow:var(--sh);
+  border-top:3px solid var(--or);
+  transition:transform var(--t);
+}
+.val-card:hover{transform:translateY(-4px)}
+.val-title{font-weight:700;font-size:.98rem;color:var(--bk);margin-bottom:.4rem}
+.val-text{font-size:.86rem;color:var(--g6);line-height:1.72}
+
+/* Destination card */
+.dest-card{background:#fff;border-radius:var(--r);overflow:hidden;box-shadow:var(--sh);transition:transform var(--t);cursor:pointer}
+.dest-card:hover{transform:translateY(-5px)}
+.dest-img{height:130px;background-size:cover;background-position:center;position:relative}
+.dest-img::after{content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.55),transparent)}
+.dest-country{position:absolute;bottom:9px;left:11px;z-index:1;
+  font-size:.66rem;font-weight:700;letter-spacing:.11em;text-transform:uppercase;color:#fff}
+.dest-body{padding:.9rem 1rem}
+.dest-title{font-weight:600;font-size:.93rem;color:var(--bk)}
+.dest-sub{font-size:.77rem;color:var(--g4);margin-top:.15rem}
+
+/* Job card */
+.job-card{
+  background:#fff;border-radius:var(--r);
+  padding:1.5rem 1.75rem;box-shadow:var(--sh);
+  display:grid;grid-template-columns:1fr auto;gap:1rem;align-items:start;
+  transition:all var(--t);border-left:4px solid transparent;
+}
+.job-card:hover{border-left-color:var(--or);transform:translateX(4px);box-shadow:var(--shl)}
+.jc-top{display:flex;align-items:flex-start;gap:.75rem;margin-bottom:.55rem}
+.jft{font-size:.64rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;
+  color:#fff;background:var(--or);border-radius:5px;padding:.17rem .48rem;
+  flex-shrink:0;margin-top:.12rem}
+.jt{font-weight:700;font-size:.98rem;color:var(--bk)}
+.jco{font-size:.8rem;color:var(--g4);margin-top:.1rem}
+.jm{display:flex;gap:1.2rem;flex-wrap:wrap}
+.jmi{font-size:.78rem;color:var(--g6)}
+.jmi strong{color:var(--or);font-weight:600}
+.jr{display:flex;flex-direction:column;align-items:flex-end;gap:.5rem}
+.jbadge{padding:.26rem .8rem;background:var(--orp);color:var(--or);
+  border-radius:100px;font-size:.7rem;font-weight:600;white-space:nowrap}
+.jbadge.urg{background:#FEE;color:#C0392B}
+
+/* Sector item */
+.sector-item{
+  background:#fff;border-radius:var(--r);padding:1.2rem 1.4rem;
+  box-shadow:var(--sh);display:flex;align-items:center;gap:.75rem;
+  transition:all var(--t);
+}
+.sector-item:hover{background:var(--or);transform:translateX(5px)}
+.sector-item:hover .sn{color:#fff}.sector-item:hover .ss{color:rgba(255,255,255,.76)}
+.sbar{width:4px;height:32px;background:var(--or);border-radius:2px;flex-shrink:0;transition:background var(--t)}
+.sector-item:hover .sbar{background:#fff}
+.sn{font-weight:600;font-size:.89rem;color:var(--bk)}
+.ss{font-size:.76rem;color:var(--g4);transition:color var(--t)}
+
+/* Why item */
+.why-item{
+  background:#fff;border-radius:var(--r);padding:1.4rem;
+  box-shadow:var(--sh);display:flex;gap:.85rem;
+}
+.wnum{font-family:var(--ffd);font-size:2.5rem;font-weight:900;color:var(--orp);line-height:1;flex-shrink:0;min-width:2rem}
+.wt{font-weight:600;font-size:.93rem;color:var(--bk);margin-bottom:.25rem}
+.wp{font-size:.84rem;color:var(--g6);line-height:1.65}
+
+/* Testimonial */
+.testi-card{
+  background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);
+  border-radius:var(--r);padding:1.8rem;transition:background var(--t);
+}
+.testi-card:hover{background:rgba(255,255,255,.1)}
+.tq{font-family:var(--ffa);font-size:1.04rem;color:rgba(255,255,255,.84);
+  line-height:1.84;font-style:italic;margin-bottom:1.3rem}
+.ta{display:flex;align-items:center;gap:.7rem}
+.tav{width:38px;height:38px;border-radius:50%;background:var(--or);
+  font-weight:700;color:#fff;display:flex;align-items:center;justify-content:center;font-size:.8rem;flex-shrink:0}
+.tn{font-weight:600;color:#fff;font-size:.85rem}
+.tr{font-size:.73rem;color:var(--g4)}
+
+/* Timeline */
+.tl{position:relative;padding-left:1.4rem;border-left:2px solid var(--orl)}
+.tli{position:relative;margin-bottom:1.9rem;padding-left:1.3rem}
+.tli::before{content:'';position:absolute;left:-2.28rem;top:5px;width:12px;height:12px;border-radius:50%;
+  background:var(--or);border:3px solid var(--cr);box-shadow:0 0 0 3px var(--orl)}
+.tl-yr{font-size:.71rem;font-weight:700;color:var(--or);letter-spacing:.1em;margin-bottom:.17rem}
+.tl-tt{font-weight:600;color:var(--bk);margin-bottom:.27rem}
+.tl-tx{font-size:.83rem;color:var(--g6);line-height:1.65}
+
+/* Team card */
+.team-card{background:var(--g1);border-radius:var(--r);overflow:hidden;text-align:center;transition:transform var(--t)}
+.team-card:hover{transform:translateY(-5px)}
+.team-photo{height:180px;background-size:cover;background-position:top center}
+.team-info{padding:1rem}
+.team-name{font-weight:600;color:var(--bk);font-size:.94rem}
+.team-role{font-size:.77rem;color:var(--or);margin-top:.17rem}
+
+/* Benefits */
+.ben-item{background:#fff;border-radius:var(--r);padding:1.4rem 1.55rem;box-shadow:var(--sh);
+  border-left:3px solid var(--or)}
+.ben-lbl{font-family:var(--ffd);font-size:1rem;font-weight:700;color:var(--bk);margin-bottom:.3rem}
+.ben-sub{font-size:.82rem;color:var(--g6)}
+
+/* Contact detail */
+.cd{display:flex;gap:.85rem;margin-bottom:1.55rem;align-items:flex-start}
+.cd-k{font-size:.68rem;font-weight:700;letter-spacing:.13em;text-transform:uppercase;
+  color:var(--or);flex-shrink:0;padding-top:.14rem;min-width:66px}
+.cd-v{font-weight:500;color:var(--bk);font-size:.91rem;line-height:1.55}
+.cd-v small{display:block;font-size:.79rem;color:var(--g6);font-weight:400;margin-top:.1rem}
+
+/* ── BUTTONS ─────────────────────────────────────────── */
+.btn{display:inline-flex;align-items:center;justify-content:center;
+  font-family:var(--ffb);font-weight:600;font-size:.88rem;letter-spacing:.04em;
+  cursor:pointer;border:none;border-radius:100px;transition:all var(--t);
+  padding:.74rem 1.8rem;white-space:nowrap}
+.bp{background:var(--or);color:#fff}
+.bp:hover{background:var(--orl);transform:translateY(-2px);box-shadow:0 8px 20px rgba(232,135,74,.32)}
+.bo{background:transparent;color:var(--or);border:2px solid var(--or)}
+.bo:hover{background:var(--or);color:#fff;transform:translateY(-2px)}
+.bwo{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.6)}
+.bwo:hover{background:rgba(255,255,255,.1)}
+.bw{background:#fff;color:var(--or)}
+.bw:hover{background:var(--orp);transform:translateY(-2px)}
+.btn-lg{padding:.88rem 2.2rem;font-size:.95rem}
+
+/* ── BANDS ───────────────────────────────────────────── */
+/* Dark band (like Directive's dark bg sections) */
+.band-dark{background:var(--bk);position:relative;overflow:hidden}
+.band-dark::before{
+  content:'';position:absolute;top:-60px;left:0;right:0;height:60px;
+  background:var(--cr);clip-path:polygon(0 0,100% 100%,0 100%);
+}
+.band-dark::after{
+  content:'';position:absolute;bottom:-60px;left:0;right:0;height:60px;
+  background:var(--cr);clip-path:polygon(100% 0,100% 100%,0 100%);
+}
+
+/* Orange band */
+.band-orange{background:var(--or);position:relative;overflow:hidden;text-align:center}
+.band-orange::before{
+  content:'';position:absolute;top:-58px;left:0;right:0;height:60px;
+  background:var(--cr);clip-path:polygon(0 0,100% 100%,0 100%);
+}
+.band-orange::after{
+  content:'';position:absolute;bottom:-58px;left:0;right:0;height:60px;
+  background:var(--cr);clip-path:polygon(100% 0,100% 100%,0 100%);
+}
+.band-orange h2{font-family:var(--ffd);font-size:clamp(1.75rem,3.5vw,2.8rem);color:#fff;margin-bottom:.8rem}
+.band-orange p{color:rgba(255,255,255,.88);font-size:.98rem;margin-bottom:1.75rem}
+
+/* Light band */
+.band-light{background:var(--g1)}
+
+/* ── PAGE SECTIONS PALETTE ───────────────────────────── */
+/* Inner page headers (non-home) */
+.inner-header{
+  padding:calc(var(--nh) + 60px) 5vw 60px;
+  background:var(--bk);
+  text-align:center;
+  position:relative;overflow:hidden;
+}
+.inner-header::after{
+  content:'';position:absolute;bottom:-1px;left:0;right:0;height:60px;
+  background:var(--cr);clip-path:polygon(0 100%,100% 0,100% 100%);
+}
+.inner-header-bg{position:absolute;inset:0;z-index:0;opacity:.15;
+  background-size:cover;background-position:center}
+.inner-header-inner{position:relative;z-index:2;max-width:var(--max);margin:0 auto}
+.inner-header .eyebrow{color:var(--orl)}
+.inner-header h1{font-family:'Syne',sans-serif;font-size:clamp(2rem,5vw,3.6rem);
+  font-weight:800;color:#fff;line-height:1.06;margin-bottom:.85rem;letter-spacing:-.02em}
+.inner-header p{font-size:1rem;color:rgba(255,255,255,.7);line-height:1.8;max-width:520px;margin:0 auto}
+
+/* ── FOOTER ──────────────────────────────────────────── */
+/* Directive-style footer: dark with form + social links */
+.site-footer{
+  background:var(--bk);
+  padding:72px 5vw 36px;
+  color:rgba(255,255,255,.55);
+  position:relative;
+}
+.site-footer::before{
+  content:'';position:absolute;top:-58px;left:0;right:0;height:60px;
+  background:var(--bk);clip-path:polygon(0 100%,100% 0,100% 100%);
+}
+.footer-grid{
+  max-width:var(--max);margin:0 auto;
+  display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;
+  gap:2.5rem;padding-bottom:2.25rem;
+  border-bottom:1px solid rgba(255,255,255,.09);margin-bottom:1.6rem;
+}
+.flogo{font-family:var(--ffd);font-size:1.25rem;font-weight:700;color:#fff;margin-bottom:.6rem}
+.flogo span{color:var(--or)}
+.fbrand p{font-size:.84rem;line-height:1.75;max-width:240px}
+.fcol h4{font-size:.71rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:#fff;margin-bottom:1rem}
+.fcol a{display:block;font-size:.83rem;color:rgba(255,255,255,.5);margin-bottom:.48rem;transition:color var(--t);cursor:pointer}
+.fcol a:hover{color:var(--or)}
+.fbot{max-width:var(--max);margin:0 auto;display:flex;justify-content:space-between;
+  align-items:center;font-size:.78rem;flex-wrap:wrap;gap:.4rem}
+.fbot span{color:var(--or)}
+
+/* Form in footer */
+.footer-form{max-width:var(--max);margin:2.5rem auto 0}
+.footer-form h3{font-family:var(--ffd);font-size:1.5rem;font-weight:700;color:#fff;margin-bottom:.5rem;text-align:center}
+.footer-form p{font-size:.88rem;color:rgba(255,255,255,.55);text-align:center;margin-bottom:1.75rem}
+.ff-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1rem}
+.fi,.fs,.fta{width:100%;padding:.68rem .95rem;
+  border:1.5px solid rgba(255,255,255,.12);border-radius:var(--r);
+  font-family:var(--ffb);font-size:.88rem;color:#fff;
+  background:rgba(255,255,255,.07);outline:none;
+  transition:border-color var(--t),background var(--t)}
+.fi::placeholder,.fta::placeholder{color:rgba(255,255,255,.3)}
+.fi:focus,.fs:focus,.fta:focus{border-color:var(--or);background:rgba(255,255,255,.1)}
+.fta{resize:vertical;min-height:100px;margin-bottom:1rem}
+.ff-submit{text-align:center}
+
+/* Form in contact page */
+.form-wrap{background:#fff;border-radius:16px;padding:2rem;box-shadow:var(--shl)}
+.fw-title{font-family:var(--ffd);font-size:1.35rem;font-weight:700;margin-bottom:1.4rem;color:var(--bk)}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:.85rem}
+.fg{margin-bottom:.95rem}
+.fl{display:block;font-size:.77rem;font-weight:600;color:var(--g6);margin-bottom:.36rem;letter-spacing:.04em}
+.lfi,.lfs,.lfta{width:100%;padding:.65rem .9rem;
+  border:1.5px solid var(--g2);border-radius:var(--r);
+  font-family:var(--ffb);font-size:.87rem;color:var(--bk);
+  background:var(--g1);outline:none;transition:border-color var(--t),background var(--t)}
+.lfi:focus,.lfs:focus,.lfta:focus{border-color:var(--or);background:#fff}
+.lfta{resize:vertical;min-height:100px}
+
+/* Destinations scroll */
+.dest-scroll{display:flex;gap:.9rem;overflow-x:auto;padding-bottom:.4rem;
+  scrollbar-width:none;-webkit-overflow-scrolling:touch;
+  max-width:var(--max);margin:0 auto;padding-left:2rem;padding-right:2rem}
+.dest-scroll::-webkit-scrollbar{display:none}
+.dest-card{flex-shrink:0;width:198px}
+
+/* Destinations fitted grid */
+.dest-grid-fit{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:1.25rem;
+}
+.dest-card-fit{
+  border-radius:var(--r);overflow:hidden;
+  box-shadow:var(--sh);background:#fff;
+  transition:transform var(--t),box-shadow var(--t);cursor:pointer;
+}
+.dest-card-fit:hover{transform:translateY(-6px);box-shadow:var(--shl)}
+.dest-img-fit{
+  height:180px;background-size:cover;background-position:center;
+  position:relative;overflow:hidden;
+}
+.dest-img-fit::before{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(to top,rgba(26,24,21,.72) 0%,transparent 55%);
+  z-index:1;transition:opacity var(--t);
+}
+.dest-card-fit:hover .dest-img-fit::before{opacity:.55}
+.dest-overlay{position:absolute;inset:0;z-index:2;display:flex;align-items:flex-end;padding:.85rem 1rem}
+.dest-country-fit{
+  font-size:.68rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;
+  color:#fff;background:rgba(232,135,74,.9);border-radius:4px;
+  padding:.18rem .52rem;
+}
+.dest-body-fit{padding:.95rem 1.1rem}
+.dest-title-fit{font-weight:700;font-size:.95rem;color:var(--bk)}
+.dest-sub-fit{font-size:.77rem;color:var(--g4);margin-top:.18rem}
+
+/* Home process strip */
+.process-strip{
+  background:var(--bk);
+  padding:80px 5vw;
+  position:relative;overflow:hidden;
+}
+.process-strip::before{content:'';position:absolute;top:0;left:0;right:0;height:60px;
+  background:var(--cr);clip-path:polygon(0 0,100% 100%,0 100%);}
+.process-grid{
+  display:grid;grid-template-columns:repeat(4,1fr);
+  gap:0;max-width:var(--max);margin:2rem auto 0;
+  position:relative;
+}
+.process-grid::before{
+  content:'';position:absolute;top:28px;left:12.5%;right:12.5%;height:1px;
+  background:linear-gradient(to right,transparent,rgba(232,135,74,.4),transparent);
+  z-index:0;
+}
+.process-step{
+  text-align:center;padding:0 1rem;position:relative;z-index:1;
+}
+.process-num{
+  width:56px;height:56px;border-radius:50%;
+  background:rgba(232,135,74,.12);border:2px solid rgba(232,135,74,.35);
+  color:var(--orl);font-family:var(--ffd);font-size:1.3rem;font-weight:700;
+  display:flex;align-items:center;justify-content:center;
+  margin:0 auto .85rem;transition:all var(--t);
+}
+.process-step:hover .process-num{background:var(--or);border-color:var(--or);color:#fff;}
+.process-title{font-size:.88rem;font-weight:600;color:#fff;margin-bottom:.4rem}
+.process-text{font-size:.78rem;color:rgba(255,255,255,.48);line-height:1.65}
+
+/* Responsive additions */
+@media(max-width:860px){
+  .dest-grid-fit{grid-template-columns:1fr 1fr}
+  .process-grid{grid-template-columns:1fr 1fr;gap:2rem}
+  .process-grid::before{display:none}
+}
+@media(max-width:480px){
+  .dest-grid-fit{grid-template-columns:1fr 1fr}
+  .process-grid{grid-template-columns:1fr 1fr}
+  .trust-strip{gap:1.25rem}
+  .trust-item{font-size:.64rem}
+}
+
+/* ── MAIN RESPONSIVE ─────────────────────────────────── */
+@media(max-width:900px){
+  .nav-links{display:none}
+  .burger{display:flex}
+  .feature{grid-template-columns:1fr}
+  .feature.right .feat-img,.feature.right .feat-body{order:unset}
+  .feat-img{min-height:220px}
+  .cards-3,.cards-4{grid-template-columns:1fr 1fr}
+  .cards-2{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr 1fr}
+  .ff-row{grid-template-columns:1fr}
+  .fbot{flex-direction:column;text-align:center}
+  .stat-bar{flex-wrap:wrap}
+  .stat-bar-item{min-width:50%;flex:none;width:50%}
+}
+@media(max-width:600px){
+  .dir-actions{flex-direction:column;align-items:center}
+  .dir-actions .btn{width:100%;max-width:280px}
+  .cards-3,.cards-4{grid-template-columns:1fr}
+  .medium,.box-alt,.cards-grid{padding-left:5vw;padding-right:5vw}
+  .footer-grid{grid-template-columns:1fr}
+  .form-row{grid-template-columns:1fr}
+  .job-card{grid-template-columns:1fr}
+  .jr{flex-direction:row;align-items:center}
+  .feat-body{padding:1.8rem 1.5rem}
+  .ff-row{grid-template-columns:1fr}
+}
+@media(max-width:750px){
+  .tl-wrap-resp,.ct-resp{grid-template-columns:1fr!important}
+  [style*="grid-template-columns:repeat(3,1fr)"]{grid-template-columns:1fr 1fr!important}
+}
+</style>
+</head>
+<body>
+
+<!-- ── NAV ──────────────────────────────────────────────── -->
+<nav>
+  <div class="nav-logo" onclick="showPage('home')">
+    <div class="nav-mark">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+        <circle cx="12" cy="12" r="9" stroke="white" stroke-width="1.4" fill="rgba(255,255,255,.15)"/>
+        <path d="M4 12 Q12 7 20 12" stroke="white" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+        <path d="M4 13 Q12 18 20 13" stroke="white" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+        <path d="M17 9.5 L20 12 L17 14.5" stroke="white" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </div>
+    <div class="nav-wm">Job <span>Linq</span> Africa<small>Manpower Services</small></div>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#" class="active" id="nav-home" onclick="showPage('home');return false">Home</a></li>
+    <li><a href="#" id="nav-about" onclick="showPage('about');return false">About</a></li>
+    <li><a href="#" id="nav-services" onclick="showPage('services');return false">Services</a></li>
+    <li><a href="#" id="nav-jobs" onclick="showPage('jobs');return false">Current Jobs</a></li>
+    <li><a href="#" id="nav-contact" class="nav-cta" onclick="showPage('contact');return false">Contact Us</a></li>
+  </ul>
+  <button class="burger" id="burger" onclick="toggleMob()"><span></span><span></span><span></span></button>
+</nav>
+<div class="mob-nav" id="mobNav">
+  <a onclick="showPage('home');closeMob()">Home</a>
+  <a onclick="showPage('about');closeMob()">About</a>
+  <a onclick="showPage('services');closeMob()">Services</a>
+  <a onclick="showPage('jobs');closeMob()">Current Jobs</a>
+  <a onclick="showPage('contact');closeMob()" class="mob-cta">Contact Us</a>
+</div>
+
+<!-- ══════════════════════════════════════════════════════
+     HOME
+══════════════════════════════════════════════════════════ -->
+<div id="page-home" class="page active">
+
+  <!-- Directive-style angled header — vivid African workforce photo -->
+  <div class="dir-header">
+    <div class="dir-header-bg"></div>
+    <div class="dir-header-grain"></div>
+    <div class="dir-header-accent"></div>
+    <div class="dir-header-inner">
+      <div class="dir-logo-mark">
+        <svg width="46" height="46" viewBox="0 0 52 52" fill="none">
+          <circle cx="26" cy="26" r="20" stroke="white" stroke-width="2" fill="rgba(255,255,255,.12)"/>
+          <path d="M8 26 Q26 15 44 26" stroke="white" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+          <path d="M8 28 Q26 39 44 28" stroke="white" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+          <path d="M38 20 L44 26 L38 32" stroke="white" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M14 20 L8 26 L14 32" stroke="white" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <h1>Your Career,<br><em>Across Borders.</em></h1>
+      <p>Job Linq Africa connects skilled Ghanaians to life-changing opportunities in the UAE, Qatar, Malta, China and beyond — with over 20 years of trusted placement experience.</p>
+      <div class="dir-actions">
+        <button class="btn bp btn-lg" onclick="showPage('jobs')">Browse Open Roles</button>
+        <button class="btn bwo btn-lg" onclick="showPage('about')">Our Story</button>
+      </div>
+    </div>
+    <div class="scroll-hint"><span>Scroll</span><div class="scroll-arrow"></div></div>
+  </div>
+
+  <!-- Trust ribbon -->
+  <div class="trust-strip">
+    <div class="trust-item"><div class="trust-dash"></div>Licensed by Ghana Labour Dept.</div>
+    <div class="trust-item"><div class="trust-dash"></div>20+ Years Experience</div>
+    <div class="trust-item"><div class="trust-dash"></div>5,000+ Placements</div>
+    <div class="trust-item"><div class="trust-dash"></div>12+ Countries</div>
+    <div class="trust-item"><div class="trust-dash"></div>Zero Hidden Fees</div>
+  </div>
+
+  <!-- Stat bar -->
+  <div class="stat-bar">
+    <div class="stat-bar-item"><div class="stat-num">20+</div><div class="stat-lbl">Years Experience</div></div>
+    <div class="stat-bar-item"><div class="stat-num">5K+</div><div class="stat-lbl">Placements Made</div></div>
+    <div class="stat-bar-item"><div class="stat-num">12+</div><div class="stat-lbl">Countries</div></div>
+    <div class="stat-bar-item"><div class="stat-num">100%</div><div class="stat-lbl">Licensed & Verified</div></div>
+  </div>
+
+  <!-- Destinations -->
+  <section class="sec-pad band-light">
+    <div class="sec-header medium">
+      <div class="eyebrow">Where We Place</div>
+      <h2>Global Destinations</h2>
+      <p>From the Gulf to Europe and Asia, we open doors to opportunities that transform lives.</p>
+      <div class="sec-divider"></div>
+    </div>
+    <div style="height:2rem"></div>
+    <!-- 4 cards fitted to container — no overflow scroll -->
+    <div class="dest-grid-fit medium">
+      <div class="dest-card-fit">
+        <div class="dest-img-fit" style="background-image:url('https://images.unsplash.com/photo-1512453979798-5ea266f8880c?w=600&q=80')">
+          <div class="dest-overlay"><div class="dest-country-fit">UAE</div></div>
+        </div>
+        <div class="dest-body-fit">
+          <div class="dest-title-fit">Dubai, UAE</div>
+          <div class="dest-sub-fit">Construction · Security · Factory</div>
+        </div>
+      </div>
+      <div class="dest-card-fit">
+        <div class="dest-img-fit" style="background-image:url('https://images.unsplash.com/photo-1580674684081-7617fbf3d745?w=600&q=80')">
+          <div class="dest-overlay"><div class="dest-country-fit">Qatar</div></div>
+        </div>
+        <div class="dest-body-fit">
+          <div class="dest-title-fit">Qatar</div>
+          <div class="dest-sub-fit">Labour · Cruise · Security</div>
+        </div>
+      </div>
+      <div class="dest-card-fit">
+        <div class="dest-img-fit" style="background-image:url('https://images.unsplash.com/photo-1555992336-03a23c7b20ee?w=600&q=80')">
+          <div class="dest-overlay"><div class="dest-country-fit">Malta</div></div>
+        </div>
+        <div class="dest-body-fit">
+          <div class="dest-title-fit">Malta, Europe</div>
+          <div class="dest-sub-fit">Bus Drivers · Mechanics</div>
+        </div>
+      </div>
+      <div class="dest-card-fit">
+        <div class="dest-img-fit" style="background-image:url('https://images.unsplash.com/photo-1547981609-4b6bfe67ca0b?w=600&q=80')">
+          <div class="dest-overlay"><div class="dest-country-fit">China</div></div>
+        </div>
+        <div class="dest-body-fit">
+          <div class="dest-title-fit">China</div>
+          <div class="dest-sub-fit">Trade · Sales Executives</div>
+        </div>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:2.25rem"><button class="btn bo" onclick="showPage('jobs')">All Opportunities</button></div>
+  </section>
+
+  <!-- How It Works process strip -->
+  <section class="process-strip">
+    <div class="sec-header medium" style="position:relative;z-index:2">
+      <div class="eyebrow" style="color:var(--orl)">How It Works</div>
+      <h2 style="color:#fff">From Application to Arrival</h2>
+      <div class="sec-divider"></div>
+    </div>
+    <div class="process-grid">
+      <div class="process-step">
+        <div class="process-num">01</div>
+        <div class="process-title">Submit Your CV</div>
+        <div class="process-text">Share your background and job preference with our team</div>
+      </div>
+      <div class="process-step">
+        <div class="process-num">02</div>
+        <div class="process-title">Screening & Match</div>
+        <div class="process-text">We assess your profile and match you to verified employers</div>
+      </div>
+      <div class="process-step">
+        <div class="process-num">03</div>
+        <div class="process-title">Visa & Documents</div>
+        <div class="process-text">We handle all paperwork, permits, and medical clearances</div>
+      </div>
+      <div class="process-step">
+        <div class="process-num">04</div>
+        <div class="process-title">Travel & Arrive</div>
+        <div class="process-text">Depart with confidence — accommodation and transport ready</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Why Choose Us — Directive alternating feature rows -->
+  <section class="sec-pad" style="background:var(--cr)">
+    <div class="sec-header medium">
+      <div class="eyebrow">Why Job Linq Africa</div>
+      <h2>Built on Trust, Delivered with Care</h2>
+      <p>Two decades of experience refined into a placement process that is transparent, thorough, and genuinely supportive.</p>
+      <div class="sec-divider"></div>
+    </div>
+    <div style="height:2.5rem"></div>
+    <div class="box-alt">
+      <div class="feature">
+        <div class="feat-img" style="background-image:url('https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?w=700&q=80')"></div>
+        <div class="feat-body">
+          <div class="feat-num">01</div>
+          <div class="feat-title">Licensed &amp; Regulated</div>
+          <p class="feat-text">Fully licensed by Ghana's governing recruitment authority. We operate with a clean compliance record, ensuring every placement is legitimate, legal, and protected from start to finish.</p>
+        </div>
+      </div>
+      <div class="feature right">
+        <div class="feat-img" style="background-image:url('https://images.unsplash.com/photo-1600880292203-757bb62b4baf?w=700&q=80')"></div>
+        <div class="feat-body">
+          <div class="feat-num">02</div>
+          <div class="feat-title">End-to-End Support</div>
+          <p class="feat-text">From CV preparation to visa processing, travel logistics, and post-arrival support — we handle every step of your journey so you can focus entirely on your new chapter abroad.</p>
+        </div>
+      </div>
+      <div class="feature">
+        <div class="feat-img" style="background-image:url('https://images.unsplash.com/photo-1521737711867-e3b97375f902?w=700&q=80')"></div>
+        <div class="feat-body">
+          <div class="feat-num">03</div>
+          <div class="feat-title">Real Employers, Real Packages</div>
+          <p class="feat-text">We work directly with verified companies — no middlemen, no hidden fees. Every placement includes accommodation, free transport, medical insurance, and resident permit coverage.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials — dark band with angular edges -->
+  <section style="padding:130px 5vw;background:var(--bk);position:relative;overflow:hidden">
+    <div style="position:absolute;top:0;left:0;right:0;height:64px;background:var(--cr);clip-path:polygon(0 0,100% 100%,0 100%)"></div>
+    <div style="position:absolute;bottom:0;left:0;right:0;height:64px;background:var(--cr);clip-path:polygon(100% 0,100% 100%,0 100%)"></div>
+    <div class="sec-header medium" style="position:relative;z-index:2">
+      <div class="eyebrow" style="color:var(--orl)">Success Stories</div>
+      <h2 style="color:#fff">What Our Candidates Say</h2>
+      <div class="sec-divider"></div>
+    </div>
+    <div style="height:2rem;position:relative;z-index:2"></div>
+    <div class="cards-grid cards-3" style="position:relative;z-index:2">
+      <div class="testi-card"><p class="tq">"Job Linq Africa changed my life. Within 3 months I was working in Dubai earning more than I ever imagined back home in Kumasi."</p><div class="ta"><div class="tav">KA</div><div><div class="tn">Kofi Asante</div><div class="tr">Security Guard, Dubai — 2023</div></div></div></div>
+      <div class="testi-card"><p class="tq">"The team handled my visa, accommodation and flights. I felt supported every step. I recommend them to every Ghanaian who wants to work abroad."</p><div class="ta"><div class="tav">AB</div><div><div class="tn">Abena Boateng</div><div class="tr">Factory Worker, Malta — 2022</div></div></div></div>
+      <div class="testi-card"><p class="tq">"I was skeptical, but they proved overseas recruitment can be done right — transparent, honest and genuinely committed to your success."</p><div class="ta"><div class="tav">EO</div><div><div class="tn">Emmanuel Owusu</div><div class="tr">Construction Worker, Qatar — 2023</div></div></div></div>
+    </div>
+  </section>
+
+  <!-- CTA orange band -->
+  <section style="padding:120px 5vw;background:var(--or);text-align:center;position:relative;overflow:hidden">
+    <div style="position:absolute;top:0;left:0;right:0;height:62px;background:var(--cr);clip-path:polygon(0 0,100% 100%,0 100%)"></div>
+    <div style="position:absolute;bottom:0;left:0;right:0;height:62px;background:var(--cr);clip-path:polygon(100% 0,100% 100%,0 100%)"></div>
+    <div class="medium" style="position:relative;z-index:2;text-align:center">
+      <h2 style="font-family:var(--ffd);font-size:clamp(1.8rem,3.5vw,2.8rem);color:#fff;margin-bottom:.85rem">Ready to Work Abroad?</h2>
+      <p style="color:rgba(255,255,255,.88);font-size:1rem;margin-bottom:1.8rem;max-width:480px;margin-left:auto;margin-right:auto">Thousands of Ghanaians have already made the move. Your opportunity is waiting.</p>
+      <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap">
+        <button class="btn bwo btn-lg" onclick="showPage('jobs')">Browse Jobs</button>
+        <button class="btn bw btn-lg" onclick="showPage('contact')">Speak to a Recruiter</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <div class="site-footer">
+    <div class="footer-grid">
+      <div class="fbrand"><div class="flogo">Job <span>Linq</span> Africa</div><p>A licensed Ghana-based manpower recruitment agency connecting talent to global opportunities for over 20 years.</p><p style="margin-top:.7rem;font-size:.8rem">386B Mukose Road, Accra, Ghana</p></div>
+      <div class="fcol"><h4>Navigate</h4><a onclick="showPage('home')">Home</a><a onclick="showPage('about')">About Us</a><a onclick="showPage('services')">Services</a><a onclick="showPage('jobs')">Current Jobs</a><a onclick="showPage('contact')">Contact</a></div>
+      <div class="fcol"><h4>Destinations</h4><a>Dubai, UAE</a><a>Qatar</a><a>Malta, Europe</a><a>China</a><a>More countries</a></div>
+      <div class="fcol"><h4>Contact</h4><a>0561 111 308</a><a>+233 56 111 1306</a><a>joblinqinternal@gmail.com</a><a>@joblinqafrica</a></div>
+    </div>
+    <div class="fbot"><div>© <span>Job Linq Africa Limited</span>. All rights reserved.</div><div>Licensed Recruitment Agency · Ghana</div></div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════
+     ABOUT
+══════════════════════════════════════════════════════════ -->
+<div id="page-about" class="page">
+
+  <div class="inner-header">
+    <div class="inner-header-bg" style="background-image:url('https://images.unsplash.com/photo-1582213782179-e0d53f98f2ca?w=1400&q=80')"></div>
+    <div class="inner-header-inner">
+      <div class="eyebrow">Our Story</div>
+      <h1>20 Years of Connecting<br>Talent to the World</h1>
+      <p>From a single Accra office to one of Ghana's most recognised licensed recruitment agencies — built on integrity, care, and results.</p>
+    </div>
+  </div>
+
+  <!-- Story feature rows -->
+  <section class="sec-pad" style="background:var(--cr)">
+    <div class="box-alt">
+      <div class="feature">
+        <div class="feat-img" style="background-image:url('https://images.unsplash.com/photo-1531123897727-8f129e1688ce?w=700&q=80')"></div>
+        <div class="feat-body">
+          <div class="feat-title">Who We Are</div>
+          <p class="feat-text">Job Linq Africa Limited is a licensed Ghana-based manpower recruitment agency with over 20 years of experience connecting people to global opportunities. From our offices in Accra, Kumasi, and Takoradi, we have placed thousands of Ghanaians in reputable companies across the Middle East, Europe, and Asia.</p>
+          <p class="feat-text" style="margin-top:1rem">We are fully licensed by Ghana's governing recruitment authority, operating with a clean compliance record and a genuine commitment to the welfare of every candidate we serve.</p>
+        </div>
+      </div>
+      <div class="feature right">
+        <div class="feat-img" style="background-image:url('https://images.unsplash.com/photo-1506277886164-e25aa3f4ef7f?w=700&q=80')"></div>
+        <div class="feat-body">
+          <div class="feat-title">Our Mission</div>
+          <p class="feat-text">To give every skilled Ghanaian worker fair, safe, and transparent access to international employment — with no hidden fees, no false promises, and complete support at every stage of the journey.</p>
+          <p class="feat-text" style="margin-top:1rem">We believe that access to global work should not be a privilege. Our mission is to level the playing field, one placement at a time.</p>
+          <div style="margin-top:1.5rem;display:flex;gap:2rem;flex-wrap:wrap">
+            <div><div style="font-family:var(--ffd);font-size:2.2rem;font-weight:900;color:var(--or)">5,000+</div><div style="font-size:.78rem;color:var(--g6);font-weight:500;letter-spacing:.06em;text-transform:uppercase">Placements Made</div></div>
+            <div><div style="font-family:var(--ffd);font-size:2.2rem;font-weight:900;color:var(--or)">12+</div><div style="font-size:.78rem;color:var(--g6);font-weight:500;letter-spacing:.06em;text-transform:uppercase">Countries Reached</div></div>
+            <div><div style="font-family:var(--ffd);font-size:2.2rem;font-weight:900;color:var(--or)">3</div><div style="font-size:.78rem;color:var(--g6);font-weight:500;letter-spacing:.06em;text-transform:uppercase">National Offices</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Core Values -->
+  <section class="sec-pad band-light">
+    <div class="sec-header medium">
+      <div class="eyebrow">What We Stand For</div>
+      <h2>Our Core Values</h2>
+      <div class="sec-divider"></div>
+    </div>
+    <div style="height:2rem"></div>
+    <div class="cards-grid cards-3">
+      <div class="val-card"><div class="val-title">Integrity</div><div class="val-text">No hidden fees, no false promises. Every candidate knows exactly what to expect before signing anything.</div></div>
+      <div class="val-card"><div class="val-title">Excellence</div><div class="val-text">We set a high bar for both employers and candidates — ensuring quality placements that last.</div></div>
+      <div class="val-card"><div class="val-title">Empowerment</div><div class="val-text">Our work transforms lives, lifts families, and builds futures that reach far beyond Ghana's borders.</div></div>
+      <div class="val-card"><div class="val-title">Accountability</div><div class="val-text">We take responsibility for every placement. If issues arise after deployment, our team advocates for you.</div></div>
+      <div class="val-card"><div class="val-title">Compliance</div><div class="val-text">Fully licensed and operating within all Ghana Labour Department regulations. Your safety is never compromised.</div></div>
+      <div class="val-card"><div class="val-title">Care</div><div class="val-text">We treat every candidate like family — with genuine interest in their wellbeing before, during, and after deployment.</div></div>
+    </div>
+  </section>
+
+  <!-- Milestones -->
+  <section style="padding:100px 5vw;background:var(--cr)">
+    <div style="max-width:var(--max);margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:4.5rem;align-items:start" class="tl-wrap-resp">
+      <div>
+        <div class="eyebrow">Our Journey</div>
+        <h2 style="font-family:var(--ffd);font-size:clamp(1.8rem,3.5vw,2.8rem);font-weight:700;color:var(--bk);margin-bottom:1rem;line-height:1.12">Two Decades of Growth</h2>
+        <div style="width:44px;height:3px;background:var(--or);border-radius:2px;margin-bottom:1.5rem"></div>
+        <p style="font-size:1rem;color:var(--g6);line-height:1.82;margin-bottom:1.75rem">From a single Accra office to a nationally recognised recruitment authority — our growth reflects an unwavering commitment to the people we serve.</p>
+        <div style="padding:1.35rem;background:var(--orp);border-radius:var(--r)">
+          <div style="font-weight:700;color:var(--bk);margin-bottom:.5rem;font-size:.9rem">Office Locations</div>
+          <div style="font-size:.85rem;color:var(--g6);line-height:1.9">
+            <strong>Accra:</strong> North Kaneshie Demod Bus Stop, Behind Akwaboah House<br>
+            <strong>Kumasi:</strong> Asakwa-Stadium, Sokobu Junction<br>
+            <strong>Takoradi:</strong> 2nd Junction, Fijal Hills
+          </div>
+        </div>
+      </div>
+      <div class="tl">
+        <div class="tli"><div class="tl-yr">2002 — Founded</div><div class="tl-tt">Humble Beginnings</div><div class="tl-tx">Job Linq Africa opens its first office in Accra with a vision to connect Ghanaian workers to global opportunities ethically and transparently.</div></div>
+        <div class="tli"><div class="tl-yr">2008 — Gulf Corridor</div><div class="tl-tt">UAE & Qatar Partnerships</div><div class="tl-tx">First major contracts with employers in the UAE and Qatar, establishing our Middle East placement corridor.</div></div>
+        <div class="tli"><div class="tl-yr">2015 — National Scale</div><div class="tl-tt">Kumasi & Takoradi Offices</div><div class="tl-tx">Regional offices opened to serve Ghanaians across the country, reaching candidates beyond Greater Accra.</div></div>
+        <div class="tli"><div class="tl-yr">2019 — Europe Opens</div><div class="tl-tt">Malta & European Partners</div><div class="tl-tx">New partnerships with semi-government companies in Malta open European opportunities for Ghanaian workers.</div></div>
+        <div class="tli"><div class="tl-yr">2023 — Today</div><div class="tl-tt">5,000+ Placements & Growing</div><div class="tl-tx">One of Ghana's most recognised agencies with placements across 12+ countries and a growing national presence.</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Team -->
+  <section class="sec-pad band-light">
+    <div class="sec-header medium">
+      <div class="eyebrow">Our People</div>
+      <h2>The Team Behind Your Journey</h2>
+      <div class="sec-divider"></div>
+    </div>
+    <div style="height:2rem"></div>
+    <div class="cards-grid cards-4">
+      <div class="team-card"><div class="team-photo" style="background-image:url('https://images.unsplash.com/photo-1531123897727-8f129e1688ce?w=400&q=80')"></div><div class="team-info"><div class="team-name">Abena Sama Darko</div><div class="team-role">Chief Executive Officer</div></div></div>
+      <div class="team-card"><div class="team-photo" style="background-image:url('https://images.unsplash.com/photo-1506277886164-e25aa3f4ef7f?w=400&q=80')"></div><div class="team-info"><div class="team-name">Kwame Mensah</div><div class="team-role">Head of Recruitment</div></div></div>
+      <div class="team-card"><div class="team-photo" style="background-image:url('https://images.unsplash.com/photo-1589156229687-496a31ad1d1f?w=400&q=80')"></div><div class="team-info"><div class="team-name">Ama Osei</div><div class="team-role">Visa & Documentation</div></div></div>
+      <div class="team-card"><div class="team-photo" style="background-image:url('https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&q=80')"></div><div class="team-info"><div class="team-name">Emmanuel Boateng</div><div class="team-role">Employer Relations</div></div></div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <div class="site-footer">
+    <div class="footer-grid">
+      <div class="fbrand"><div class="flogo">Job <span>Linq</span> Africa</div><p>Licensed Ghana-based manpower recruitment agency with 20+ years of global placement experience.</p></div>
+      <div class="fcol"><h4>Navigate</h4><a onclick="showPage('home')">Home</a><a onclick="showPage('about')">About</a><a onclick="showPage('services')">Services</a><a onclick="showPage('jobs')">Jobs</a><a onclick="showPage('contact')">Contact</a></div>
+      <div class="fcol"><h4>Destinations</h4><a>Dubai, UAE</a><a>Qatar</a><a>Malta</a><a>China</a></div>
+      <div class="fcol"><h4>Contact</h4><a>0561 111 308</a><a>joblinqinternal@gmail.com</a><a>@joblinqafrica</a></div>
+    </div>
+    <div class="fbot"><div>© <span>Job Linq Africa Limited</span>. All rights reserved.</div><div>Licensed Recruitment Agency · Ghana</div></div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════
+     SERVICES
+══════════════════════════════════════════════════════════ -->
+<div id="page-services" class="page">
+
+  <div class="inner-header">
+    <div class="inner-header-bg" style="background-image:url('https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?w=1400&q=80')"></div>
+    <div class="inner-header-inner">
+      <div class="eyebrow">What We Do</div>
+      <h1>Comprehensive<br>Recruitment Services</h1>
+      <p>We manage the entire employment journey — from sourcing and screening to deployment and aftercare — so candidates and employers experience seamless results.</p>
+    </div>
+  </div>
+
+  <!-- Service feature rows — Directive alternating style -->
+  <section class="sec-pad" style="background:var(--cr)">
+    <div class="box-alt">
+      <div class="feature">
+        <div class="feat-img" style="background-image:url('https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?w=700&q=80')"></div>
+        <div class="feat-body">
+          <div class="feat-num">01</div>
+          <div class="feat-title">International Recruitment</div>
+          <p class="feat-text">We match qualified Ghanaian candidates with pre-vetted overseas employers in the UAE, Qatar, Malta, China, and beyond. Our employer network spans construction, hospitality, manufacturing, security, and more.</p>
+          <div class="feat-tags"><span class="tag">UAE</span><span class="tag">Qatar</span><span class="tag">Malta</span><span class="tag">China</span></div>
+        </div>
+      </div>
+      <div class="feature right">
+        <div class="feat-img" style="background-image:url('https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?w=700&q=80')"></div>
+        <div class="feat-body">
+          <div class="feat-num">02</div>
+          <div class="feat-title">Visa &amp; Document Processing</div>
+          <p class="feat-text">Our team handles all documentation — work permits, medical clearances, police reports, and attestations — ensuring your application is accurate and timely from end to end.</p>
+          <div class="feat-tags"><span class="tag">Work Permits</span><span class="tag">Attestation</span><span class="tag">Clearances</span></div>
+        </div>
+      </div>
+      <div class="feature">
+        <div class="feat-img" style="background-image:url('https://images.unsplash.com/photo-1600880292203-757bb62b4baf?w=700&q=80')"></div>
+        <div class="feat-body">
+          <div class="feat-num">03</div>
+          <div class="feat-title">Candidate Screening</div>
+          <p class="feat-text">We go beyond CV review — conducting structured interviews, skills assessments, and pre-departure orientation — ensuring every candidate we recommend is genuinely job-ready and prepared for life abroad.</p>
+          <div class="feat-tags"><span class="tag">Interviews</span><span class="tag">Skills Tests</span><span class="tag">Orientation</span></div>
+        </div>
+      </div>
+      <div class="feature right">
+        <div class="feat-img" style="background-image:url('https://images.unsplash.com/photo-1521737711867-e3b97375f902?w=700&q=80')"></div>
+        <div class="feat-body">
+          <div class="feat-num">04</div>
+          <div class="feat-title">Employer Manpower Solutions</div>
+          <p class="feat-text">For international companies seeking reliable African talent, we provide bulk recruitment drives, tailored shortlisting, and end-to-end logistics — scaling to meet your workforce demands efficiently.</p>
+          <div class="feat-tags"><span class="tag">Bulk Hiring</span><span class="tag">B2B</span><span class="tag">Logistics</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sectors -->
+  <section class="sec-pad band-light">
+    <div class="sec-header medium">
+      <div class="eyebrow">Sectors We Cover</div>
+      <h2>Industries We Place In</h2>
+      <div class="sec-divider"></div>
+    </div>
+    <div style="height:2rem"></div>
+    <div class="cards-grid" style="grid-template-columns:repeat(3,1fr)">
+      <div class="sector-item"><div class="sbar"></div><div><div class="sn">Construction &amp; Civil Works</div><div class="ss">UAE, Qatar, Europe</div></div></div>
+      <div class="sector-item"><div class="sbar"></div><div><div class="sn">Security &amp; Guarding</div><div class="ss">UAE, Qatar</div></div></div>
+      <div class="sector-item"><div class="sbar"></div><div><div class="sn">Manufacturing &amp; Factory</div><div class="ss">Europe, China</div></div></div>
+      <div class="sector-item"><div class="sbar"></div><div><div class="sn">Hospitality &amp; Catering</div><div class="ss">UAE, Qatar, Malta</div></div></div>
+      <div class="sector-item"><div class="sbar"></div><div><div class="sn">Transport &amp; Driving</div><div class="ss">Malta, UAE</div></div></div>
+      <div class="sector-item"><div class="sbar"></div><div><div class="sn">Trade &amp; Sales</div><div class="ss">China</div></div></div>
+      <div class="sector-item"><div class="sbar"></div><div><div class="sn">Cruise &amp; Maritime</div><div class="ss">Qatar, International</div></div></div>
+      <div class="sector-item"><div class="sbar"></div><div><div class="sn">Mechanical &amp; Technical</div><div class="ss">Malta, UAE</div></div></div>
+      <div class="sector-item"><div class="sbar"></div><div><div class="sn">Call Centre &amp; Admin</div><div class="ss">Multiple Regions</div></div></div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section style="padding:120px 5vw;background:var(--or);text-align:center;position:relative;overflow:hidden">
+    <div style="position:absolute;top:0;left:0;right:0;height:62px;background:var(--g1);clip-path:polygon(0 0,100% 100%,0 100%)"></div>
+    <div style="position:absolute;bottom:0;left:0;right:0;height:62px;background:var(--cr);clip-path:polygon(100% 0,100% 100%,0 100%)"></div>
+    <div class="medium" style="position:relative;z-index:2">
+      <h2 style="font-family:var(--ffd);font-size:clamp(1.75rem,3.5vw,2.7rem);color:#fff;margin-bottom:.8rem">Find Your Opportunity</h2>
+      <p style="color:rgba(255,255,255,.88);font-size:.98rem;margin-bottom:1.75rem;max-width:460px;margin-left:auto;margin-right:auto">Browse current vacancies or speak directly with our recruitment team.</p>
+      <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap">
+        <button class="btn bwo btn-lg" onclick="showPage('jobs')">View Jobs</button>
+        <button class="btn bw btn-lg" onclick="showPage('contact')">Contact a Recruiter</button>
+      </div>
+    </div>
+  </section>
+
+  <div class="site-footer">
+    <div class="footer-grid">
+      <div class="fbrand"><div class="flogo">Job <span>Linq</span> Africa</div><p>Licensed Ghana-based manpower recruitment agency with 20+ years of global placement experience.</p></div>
+      <div class="fcol"><h4>Navigate</h4><a onclick="showPage('home')">Home</a><a onclick="showPage('about')">About</a><a onclick="showPage('services')">Services</a><a onclick="showPage('jobs')">Jobs</a><a onclick="showPage('contact')">Contact</a></div>
+      <div class="fcol"><h4>Destinations</h4><a>Dubai, UAE</a><a>Qatar</a><a>Malta</a><a>China</a></div>
+      <div class="fcol"><h4>Contact</h4><a>0561 111 308</a><a>joblinqinternal@gmail.com</a><a>@joblinqafrica</a></div>
+    </div>
+    <div class="fbot"><div>© <span>Job Linq Africa Limited</span>. All rights reserved.</div><div>Licensed Recruitment Agency · Ghana</div></div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════
+     JOBS
+══════════════════════════════════════════════════════════ -->
+<div id="page-jobs" class="page">
+
+  <div class="inner-header">
+    <div class="inner-header-bg" style="background-image:url('https://images.unsplash.com/photo-1618355776464-8b8e1c4d2d89?w=1400&q=80')"></div>
+    <div class="inner-header-inner">
+      <div class="eyebrow">Open Positions</div>
+      <h1>Current Job<br>Opportunities</h1>
+      <p>All roles are verified, employer-sponsored, and include accommodation, transport, and medical insurance. Submit your CV to apply.</p>
+    </div>
+  </div>
+
+  <!-- Job listings -->
+  <section class="sec-pad" style="background:var(--cr)">
+    <div class="medium">
+      <div class="sec-header" style="text-align:left;margin-bottom:2rem">
+        <div class="eyebrow">Active Vacancies</div>
+        <h2 style="font-family:var(--ffd);font-size:clamp(1.7rem,3vw,2.4rem);color:var(--bk)">Open Roles</h2>
+      </div>
+    </div>
+    <div class="cards-grid" style="grid-template-columns:1fr">
+
+      <div class="job-card"><div><div class="jc-top"><div class="jft">UAE</div><div><div class="jt">Security Guard</div><div class="jco">Dubai, UAE — Males Only</div></div></div><div class="jm"><div class="jmi">Salary: <strong>AED 1,920 / GHS 5,800</strong></div><div class="jmi">Height: <strong>5.8ft+</strong></div><div class="jmi">Contract: <strong>2 Yrs, Renewable</strong></div></div></div><div class="jr"><div class="jbadge">Benefits Incl.</div><button class="btn bo" style="padding:.4rem .95rem;font-size:.78rem" onclick="showPage('contact')">Apply</button></div></div>
+
+      <div class="job-card"><div><div class="jc-top"><div class="jft">Qatar</div><div><div class="jt">Stevedoring Labour</div><div class="jco">Qatar — Contract Role</div></div></div><div class="jm"><div class="jmi">Salary: <strong>QTR 1,900 / GHS 6,350</strong></div><div class="jmi">Overtime: <strong>+30% of salary</strong></div></div></div><div class="jr"><div class="jbadge">Benefits Incl.</div><button class="btn bo" style="padding:.4rem .95rem;font-size:.78rem" onclick="showPage('contact')">Apply</button></div></div>
+
+      <div class="job-card"><div><div class="jc-top"><div class="jft">Qatar</div><div><div class="jt">Rigger</div><div class="jco">Qatar — Technical Role</div></div></div><div class="jm"><div class="jmi">Salary: <strong>QTR 1,200 / GHS 4,000</strong></div><div class="jmi">Overtime: <strong>Included</strong></div></div></div><div class="jr"><div class="jbadge">Benefits Incl.</div><button class="btn bo" style="padding:.4rem .95rem;font-size:.78rem" onclick="showPage('contact')">Apply</button></div></div>
+
+      <div class="job-card"><div><div class="jc-top"><div class="jft">Malta</div><div><div class="jt">Bus Driver</div><div class="jco">Malta, Europe — Semi-Government</div></div></div><div class="jm"><div class="jmi">Yearly: <strong>€18,000 + Bonus</strong></div><div class="jmi">Monthly: <strong>GHS 20,000+</strong></div><div class="jmi">Exp: <strong>3 Years</strong></div></div></div><div class="jr"><div class="jbadge">Europe</div><button class="btn bo" style="padding:.4rem .95rem;font-size:.78rem" onclick="showPage('contact')">Apply</button></div></div>
+
+      <div class="job-card"><div><div class="jc-top"><div class="jft">Malta</div><div><div class="jt">Mechanic</div><div class="jco">Malta, Europe — Semi-Government</div></div></div><div class="jm"><div class="jmi">Yearly: <strong>€21,125 + Bonus</strong></div><div class="jmi">Monthly: <strong>GHS ~20,000</strong></div></div></div><div class="jr"><div class="jbadge">Europe</div><button class="btn bo" style="padding:.4rem .95rem;font-size:.78rem" onclick="showPage('contact')">Apply</button></div></div>
+
+      <div class="job-card"><div><div class="jc-top"><div class="jft">UAE</div><div><div class="jt">Manufacturing General Helper</div><div class="jco">Dubai, UAE — Female Candidates Welcome</div></div></div><div class="jm"><div class="jmi">Basic: <strong>AED 1,000</strong></div><div class="jmi">With OT: <strong>GHS 3,360+</strong></div></div></div><div class="jr"><div class="jbadge urg">Urgent</div><button class="btn bo" style="padding:.4rem .95rem;font-size:.78rem" onclick="showPage('contact')">Apply</button></div></div>
+
+      <div class="job-card"><div><div class="jc-top"><div class="jft">UAE</div><div><div class="jt">Construction Workers — Various Trades</div><div class="jco">Dubai, UAE</div></div></div><div class="jm"><div class="jmi">Electrician: <strong>AED 1,200</strong></div><div class="jmi">Scaffolder: <strong>AED 1,300</strong></div><div class="jmi">Steel Fixer: <strong>AED 1,200</strong></div></div></div><div class="jr"><div class="jbadge">Multiple Roles</div><button class="btn bo" style="padding:.4rem .95rem;font-size:.78rem" onclick="showPage('contact')">Apply</button></div></div>
+
+      <div class="job-card"><div><div class="jc-top"><div class="jft">China</div><div><div class="jt">Trade &amp; Sales Executive</div><div class="jco">China — Commission-Based</div></div></div><div class="jm"><div class="jmi">Fixed: <strong>CNY 4,000–5,000</strong></div><div class="jmi">Commission: <strong>1–10% on profile</strong></div></div></div><div class="jr"><div class="jbadge">Sales Role</div><button class="btn bo" style="padding:.4rem .95rem;font-size:.78rem" onclick="showPage('contact')">Apply</button></div></div>
+
+    </div>
+  </section>
+
+  <!-- Benefits — Directive feature style -->
+  <section class="sec-pad band-light">
+    <div class="sec-header medium">
+      <div class="eyebrow">All Roles Include</div>
+      <h2>Standard Benefits Package</h2>
+      <p>Every employer-sponsored placement through Job Linq Africa comes with a core set of benefits at no cost to the candidate.</p>
+      <div class="sec-divider"></div>
+    </div>
+    <div style="height:2rem"></div>
+    <div class="cards-grid cards-4">
+      <div class="ben-item"><div class="ben-lbl">Accommodation</div><div class="ben-sub">Provided by employer at no cost to the worker throughout the contract</div></div>
+      <div class="ben-item"><div class="ben-lbl">Free Transport</div><div class="ben-sub">Daily commute to and from the workplace — fully covered</div></div>
+      <div class="ben-item"><div class="ben-lbl">Medical Insurance</div><div class="ben-sub">Employer-sponsored health coverage for the full contract duration</div></div>
+      <div class="ben-item"><div class="ben-lbl">Resident Permit</div><div class="ben-sub">Processed and funded by the employer upon arrival in-country</div></div>
+    </div>
+  </section>
+
+  <!-- Apply CTA -->
+  <section style="padding:120px 5vw;background:var(--or);text-align:center;position:relative;overflow:hidden">
+    <div style="position:absolute;top:0;left:0;right:0;height:62px;background:var(--g1);clip-path:polygon(0 0,100% 100%,0 100%)"></div>
+    <div style="position:absolute;bottom:0;left:0;right:0;height:62px;background:var(--cr);clip-path:polygon(100% 0,100% 100%,0 100%)"></div>
+    <div class="medium" style="position:relative;z-index:2">
+      <h2 style="font-family:var(--ffd);font-size:clamp(1.75rem,3.5vw,2.7rem);color:#fff;margin-bottom:.8rem">Ready to Apply?</h2>
+      <p style="color:rgba(255,255,255,.88);font-size:.98rem;margin-bottom:1.75rem;max-width:460px;margin-left:auto;margin-right:auto">Forward your CV to our team and we'll match you to the best available opportunity.</p>
+      <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap">
+        <button class="btn bw btn-lg" onclick="showPage('contact')">Submit Your CV</button>
+        <a href="mailto:joblinqinternal@gmail.com" class="btn bwo btn-lg">Email Directly</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="site-footer">
+    <div class="footer-grid">
+      <div class="fbrand"><div class="flogo">Job <span>Linq</span> Africa</div><p>Licensed Ghana-based manpower recruitment agency with 20+ years of global placement experience.</p></div>
+      <div class="fcol"><h4>Navigate</h4><a onclick="showPage('home')">Home</a><a onclick="showPage('about')">About</a><a onclick="showPage('services')">Services</a><a onclick="showPage('jobs')">Jobs</a><a onclick="showPage('contact')">Contact</a></div>
+      <div class="fcol"><h4>Destinations</h4><a>Dubai, UAE</a><a>Qatar</a><a>Malta</a><a>China</a></div>
+      <div class="fcol"><h4>Contact</h4><a>0561 111 308</a><a>joblinqinternal@gmail.com</a><a>@joblinqafrica</a></div>
+    </div>
+    <div class="fbot"><div>© <span>Job Linq Africa Limited</span>. All rights reserved.</div><div>Licensed Recruitment Agency · Ghana</div></div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════
+     CONTACT
+══════════════════════════════════════════════════════════ -->
+<div id="page-contact" class="page">
+
+  <div class="inner-header">
+    <div class="inner-header-bg" style="background-image:url('https://images.unsplash.com/photo-1560179707-f14e90ef3623?w=1400&q=80')"></div>
+    <div class="inner-header-inner">
+      <div class="eyebrow">Get in Touch</div>
+      <h1>Let's Start<br>Your Journey</h1>
+      <p>Whether you're a candidate ready to take the leap, or an employer seeking reliable African talent — our team is here to help.</p>
+    </div>
+  </div>
+
+  <!-- Contact body -->
+  <section class="sec-pad" style="background:var(--cr)">
+    <div style="max-width:var(--max);margin:0 auto;display:grid;grid-template-columns:1fr 1.45fr;gap:4rem;align-items:start" class="ct-resp">
+
+      <!-- Info -->
+      <div>
+        <div class="eyebrow">Reach Us</div>
+        <h2 style="font-family:var(--ffd);font-size:clamp(1.6rem,3vw,2.4rem);color:var(--bk);margin-bottom:1.5rem;line-height:1.12">We're Here<br>to Help</h2>
+
+        <div class="cd"><div class="cd-k">Office</div><div class="cd-v">386B Mukose Road, Accra, Ghana 0023<small>Head Office</small></div></div>
+        <div class="cd"><div class="cd-k">Phone</div><div class="cd-v">0561 111 308<small>WhatsApp: +233 56 111 1306</small></div></div>
+        <div class="cd"><div class="cd-k">Email</div><div class="cd-v">joblinqinternal@gmail.com<small>We reply within 24 working hours</small></div></div>
+        <div class="cd"><div class="cd-k">Hours</div><div class="cd-v">Monday – Friday<small>9:00 AM – 5:00 PM</small></div></div>
+        <div class="cd"><div class="cd-k">Social</div><div class="cd-v">@joblinqafrica<small>Instagram · TikTok · Facebook</small></div></div>
+
+        <div style="margin-top:1.75rem;padding:1.3rem;background:var(--orp);border-radius:var(--r);border-left:3px solid var(--or)">
+          <div style="font-weight:700;color:var(--bk);margin-bottom:.5rem;font-size:.88rem">Regional Offices</div>
+          <div style="font-size:.84rem;color:var(--g6);line-height:1.9">
+            <strong>Kumasi:</strong> Asakwa-Stadium, Sokobu Junction<br>
+            <strong>Takoradi:</strong> 2nd Junction, Fijal Hills<br>
+            <strong>Accra:</strong> North Kaneshie Demod Bus Stop (Behind Akwaboah House)
+          </div>
+        </div>
+      </div>
+
+      <!-- Form -->
+      <div class="form-wrap">
+        <div class="fw-title">Send Us a Message</div>
+        <div class="form-row">
+          <div class="fg"><label class="fl">First Name</label><input type="text" class="lfi" placeholder="Kofi"></div>
+          <div class="fg"><label class="fl">Last Name</label><input type="text" class="lfi" placeholder="Mensah"></div>
+        </div>
+        <div class="fg"><label class="fl">Email Address</label><input type="email" class="lfi" placeholder="you@email.com"></div>
+        <div class="fg"><label class="fl">Phone Number</label><input type="tel" class="lfi" placeholder="+233 __ ___ ____"></div>
+        <div class="fg"><label class="fl">I am a</label><select class="lfs"><option>Job Seeker / Candidate</option><option>Employer / Company</option><option>General Enquiry</option></select></div>
+        <div class="fg"><label class="fl">Destination of Interest</label><select class="lfs"><option>Dubai, UAE</option><option>Qatar</option><option>Malta, Europe</option><option>China</option><option>Open to All</option></select></div>
+        <div class="fg"><label class="fl">Message</label><textarea class="lfta" placeholder="Tell us about your background, experience, or the role you're looking for..."></textarea></div>
+        <button class="btn bp" style="width:100%;justify-content:center;border-radius:var(--r)">Send Message</button>
+        <p style="font-size:.74rem;color:var(--g4);text-align:center;margin-top:.8rem">We typically respond within 24 hours on working days.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Directive-style dark footer with contact form -->
+  <div class="site-footer" style="padding-top:64px">
+    <!-- Quick contact form in footer (Directive signature element) -->
+    <div class="footer-form">
+      <h3>Questions or Comments?</h3>
+      <p>Drop us a quick note and a member of our team will be in touch shortly.</p>
+      <div class="ff-row">
+        <input type="text" class="fi" placeholder="Your Name">
+        <input type="email" class="fi" placeholder="Your Email">
+      </div>
+      <textarea class="fta" placeholder="Your message..." rows="4"></textarea>
+      <div class="ff-submit"><button class="btn bp">Send Message</button></div>
+    </div>
+    <div style="height:3rem"></div>
+    <div class="footer-grid">
+      <div class="fbrand"><div class="flogo">Job <span>Linq</span> Africa</div><p>Licensed Ghana-based manpower recruitment agency with 20+ years of global placement experience.</p></div>
+      <div class="fcol"><h4>Navigate</h4><a onclick="showPage('home')">Home</a><a onclick="showPage('about')">About</a><a onclick="showPage('services')">Services</a><a onclick="showPage('jobs')">Jobs</a><a onclick="showPage('contact')">Contact</a></div>
+      <div class="fcol"><h4>Destinations</h4><a>Dubai, UAE</a><a>Qatar</a><a>Malta</a><a>China</a></div>
+      <div class="fcol"><h4>Contact</h4><a>0561 111 308</a><a>joblinqinternal@gmail.com</a><a>@joblinqafrica</a></div>
+    </div>
+    <div class="fbot"><div>© <span>Job Linq Africa Limited</span>. All rights reserved.</div><div>Licensed Recruitment Agency · Ghana</div></div>
+  </div>
+</div>
+
+<!-- ── JS ────────────────────────────────────────────────── -->
+<script>
+function showPage(id){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  const pg=document.getElementById('page-'+id);
+  if(pg){pg.classList.add('active');window.scrollTo({top:0,behavior:'smooth'})}
+  document.querySelectorAll('.nav-links a').forEach(a=>a.classList.remove('active'));
+  const nv=document.getElementById('nav-'+id);
+  if(nv)nv.classList.add('active');
+  closeMob();
+}
+function toggleMob(){
+  document.getElementById('burger').classList.toggle('open');
+  document.getElementById('mobNav').classList.toggle('open');
+}
+function closeMob(){
+  document.getElementById('burger').classList.remove('open');
+  document.getElementById('mobNav').classList.remove('open');
+}
+/* Responsive timeline/contact grid */
+function respTL(){
+  document.querySelectorAll('.tl-wrap-resp,.ct-resp').forEach(el=>{
+    el.style.gridTemplateColumns=window.innerWidth<750?'1fr':'';
+  });
+}
+window.addEventListener('resize',respTL);
+respTL();
+
+/* Animated stat counters — run once when stat bar enters view */
+(function(){
+  const targets={};
+  document.querySelectorAll('.stat-num').forEach(el=>{
+    targets[el.id||Math.random()]=el;
+  });
+  const nums=document.querySelectorAll('.stat-num');
+  let ran=false;
+  function countUp(){
+    if(ran)return;
+    nums.forEach(el=>{
+      const raw=el.textContent.trim();
+      const num=parseFloat(raw);
+      if(isNaN(num))return;
+      const suffix=raw.replace(/[\d.]/g,'');
+      let start=0;const dur=1200;const step=16;
+      const inc=num/(dur/step);
+      const timer=setInterval(()=>{
+        start+=inc;
+        if(start>=num){start=num;clearInterval(timer);}
+        el.textContent=(Number.isInteger(num)?Math.floor(start):start.toFixed(0))+suffix;
+      },step);
+    });
+    ran=true;
+  }
+  const bar=document.querySelector('.stat-bar');
+  if(bar&&'IntersectionObserver' in window){
+    new IntersectionObserver(entries=>{
+      if(entries[0].isIntersecting)countUp();
+    },{threshold:.5}).observe(bar);
+  }
+})();
+</script>
+</body>
+</html>
